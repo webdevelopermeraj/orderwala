@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SLAW — Menu Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b0b0b;
+  --panel:#121212;
+  --card:#161616;
+  --gold:#d4af37;
+  --gold-soft:#f1d27a;
+  --muted:#b0b0b0;
+  --glass:rgba(255,255,255,0.08);
+  --shadow:0 18px 40px rgba(0,0,0,0.65);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(212,175,55,.08), transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(255,255,255,.04), transparent 30%),
+    linear-gradient(180deg,#050505,#141414,#0a0a0a);
+  color:#fff;
+  min-height:100vh;
+  padding:20px;
+}
+
+h1{
+  text-align:center;
+  font-size:28px;
+  margin:12px 0 28px;
+  font-weight:700;
+  letter-spacing:.6px;
+}
+
+/* TOP BUTTON */
+.top-btn{
+  position:absolute;
+  top:16px;
+  padding:8px 18px;
+  border:none;
+  border-radius:22px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  background:linear-gradient(180deg,#f5d77a,#d4af37);
+  color:#111;
+  box-shadow:0 10px 26px rgba(212,175,55,.45);
+}
+
+.back-btn{left:16px}
+
+/* LAYOUT */
+.content-wrapper{
+  display:flex;
+  gap:22px;
+  max-width:1200px;
+  margin:0 auto;
+  flex-wrap:wrap;
+}
+
+/* FORM */
+.form-container{
+  background:linear-gradient(180deg,#161616,#0f0f0f);
+  padding:18px 22px;
+  border-radius:26px;
+  flex:0 0 300px;
+  min-width:280px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(212,175,55,.15);
+}
+
+.form-container h2{
+  margin:0 0 10px;
+  font-size:18px;
+  color:var(--gold-soft);
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea{
+  width:100%;
+  padding:10px 12px;
+  margin:10px 0;
+  border-radius:12px;
+  border:none;
+  font-size:14px;
+  outline:none;
+}
+
+.form-container textarea{
+  resize:vertical;
+  min-height:60px;
+}
+
+.form-container button{
+  width:100%;
+  padding:12px;
+  border-radius:24px;
+  border:none;
+  background:linear-gradient(180deg,#f5d77a,#d4af37);
+  color:#111;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:10px;
+  transition:.3s;
+  box-shadow:0 10px 26px rgba(212,175,55,.45);
+}
+
+.form-container button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 36px rgba(212,175,55,.65);
+}
+
+/* TABLE */
+.table-container{
+  flex:1;
+  min-width:420px;
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:linear-gradient(180deg,#161616,#0f0f0f);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(212,175,55,.15);
+}
+
+th,td{
+  padding:12px;
+  text-align:left;
+  font-size:14px;
+}
+
+th{
+  background:rgba(212, 175, 55, 0.986);
+  color:#111;
+  font-weight:700;
+}
+
+tr:nth-child(even){
+  background:rgba(255,255,255,.05);
+}
+
+/* ACTION BUTTONS */
+.action-btn{
+  padding:6px 14px;
+  border-radius:16px;
+  border:none;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:700;
+  margin-right:6px;
+}
+
+.edit-btn{
+  background:linear-gradient(180deg,#f5d77a,#d4af37);
+  color:#111;
+}
+
+.delete-btn{
+  background:#8b1c1c;
+  color:#fff;
+}
+
+.edit-btn:hover{opacity:.9}
+.delete-btn:hover{background:#b32626}
+
+/* IMAGE */
+.thumbnail{
+  width:50px;
+  height:50px;
+  object-fit:cover;
+  border-radius:10px;
+  border:1px solid rgba(212,175,55,.4);
+}
+
+/* MODAL */
+#submitModal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+#modalContent{
+  background:#fff;
+  color:#111;
+  padding:30px;
+  border-radius:26px;
+  text-align:center;
+  width:300px;
+}
+
+#progressBarWrapper{
+  width:100%;
+  background:#eee;
+  border-radius:15px;
+  overflow:hidden;
+  margin-top:20px;
+}
+
+#progressBar{
+  width:0%;
+  height:25px;
+  background:linear-gradient(90deg,#f5d77a,#d4af37);
+  border-radius:15px;
+  transition:.3s;
+}
+
+#progressText{
+  margin-top:10px;
+  font-weight:700;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .content-wrapper{flex-direction:column}
+  .form-container,.table-container{min-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<button class="top-btn back-btn" onclick="goBack()">← Back</button>
+<h1>SLAW Menu Management</h1>
+
+<div class="content-wrapper">
+
+  <div class="form-container">
+    <h2>Add / Edit Dish</h2>
+
+    <input type="text" id="dishName" placeholder="Dish Name" required>
+
+    <select id="dishCategory">
+      <option value="">Select Category</option>
+      <option value="Starter">Starter</option>
+      <option value="Main Course">Main Course</option>
+      <option value="Dessert">Dessert</option>
+      <option value="Drinks">Drinks</option>
+    </select>
+
+    <input type="number" id="dishPrice" placeholder="AED Price" required>
+
+    <select id="dishAvailable">
+      <option value="true">Available</option>
+      <option value="false">Out of Stock</option>
+    </select>
+
+    <input type="file" id="dishImage">
+    <textarea id="dishDescription" placeholder="Description (optional)"></textarea>
+
+    <button onclick="addDish()">Save Dish</button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="menuTableBody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div id="submitModal">
+  <div id="modalContent">
+    <h3>Uploading Menu Item</h3>
+    <div id="progressBarWrapper">
+      <div id="progressBar"></div>
+    </div>
+    <p id="progressText">0%</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script type="module" src="./renders/menuRenderer.js"></script>
+</body>
+</html>

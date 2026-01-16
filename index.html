@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SLAW — Restaurant Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b0b0b;
+  --panel:#111;
+  --gold:#d4af37;
+  --gold-soft:#f1d27a;
+  --muted:#b5b5b5;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  height:100vh;
+  font-family:'Poppins',sans-serif;
+  background: rgba(58, 58, 58, 0.573);
+  backdrop-filter: blur(8px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* MAIN CARD */
+.wrapper{
+  width:95%;
+  max-width:1080px;
+  background:linear-gradient(180deg,#121212,#0b0b0b);
+  border-radius:26px;
+  padding:28px 34px;
+  box-shadow:0 30px 80px rgba(0,0,0,.75);
+  border:1px solid rgba(212,175,55,.15);
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+
+/* LOGOUT */
+.top-btn{
+  position:absolute;
+  top:22px;
+  right:24px;
+  padding:7px 18px;
+  border-radius:20px;
+  border:none;
+  font-size:13px;
+  font-weight:700;
+  background:linear-gradient(180deg,#f5d77a,#d4af37);
+  color:#111;
+  cursor:pointer;
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+}
+
+.logo{
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  border:3px solid var(--gold);
+  box-shadow: 0  0 28px rgba(212, 175, 55, 0.762);
+}
+
+.header h1{
+  margin:10px 0 4px;
+  font-size:28px;
+  letter-spacing:1px;
+}
+
+.rating{
+  font-size:14px;
+  color:var(--gold-soft);
+}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+
+.stat-card{
+  background:linear-gradient(180deg,#8281817a,#282828);
+  border-radius:22px;
+  padding:18px;
+  border:1px solid rgba(212, 175, 55, 0.7);
+}
+
+.stat-card span{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.stat-card h2{
+  margin-top:6px;
+  font-size:26px;
+  color:var(--gold);
+}
+
+/* PROGRESS */
+.progress{
+  margin-top:4px;
+}
+
+.progress-label{
+  font-size:13px;
+  color:var(--gold-soft);
+  margin-bottom:6px;
+}
+
+.progress-bar{
+  height:16px;
+  background:rgba(255,255,255,.12);
+  border-radius:12px;
+}
+
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#f5d77a,#d4af37);
+}
+
+/* ACTIONS */
+.actions{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+}
+
+.action-btn{
+  padding:8px 20px;
+  border-radius:22px;
+  font-size:13px;
+  font-weight:600;
+  border:1px solid rgba(212,175,55,.4);
+  background:rgb(90, 89, 89);
+  color:var(--gold-soft);
+  text-decoration: none !important;
+}
+
+/* DETAILS */
+.details{
+  text-align:center;
+  font-size:14px;
+  color:#ddd;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.grid-btn{
+  padding:18px;
+  border-radius:26px;
+  background:linear-gradient(180deg,#f5d77a,#d4af37);
+  color:#111;
+  font-size:16px;
+  font-weight:700;
+  border:none;
+  cursor:pointer;
+  box-shadow:0 14px 30px rgba(212,175,55,.45);
+  transition:.3s;
+}
+
+.grid-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 20px 42px rgba(212,175,55,.6);
+}
+
+.page-spinner{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+  backdrop-filter: blur(3px);
+  z-index:9999;
+}
+
+.page-spinner::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:52px;
+  height:52px;
+  border:5px solid rgba(255,255,255,0.3);
+  border-top:5px solid #d4af37;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  animation: spin 0.9s linear infinite;
+}
+
+.settings-btn{
+  right:120px; /* Logout se left side */
+  background:linear-gradient(180deg,#1f1f1f,#2a2a2a);
+  color:var(--gold-soft);
+  border:1px solid rgba(212,175,55,.6);
+}
+
+.fullscreen-btn{
+  right:220px; /* Settings se left side */
+  background:linear-gradient(180deg,#1f1f1f,#2a2a2a);
+  color:var(--gold-soft);
+  border:1px solid rgba(212,175,55,.6);
+}
+
+.refresh-btn{
+  right:320px;
+  background:linear-gradient(180deg,#1f1f1f,#2a2a2a);
+  color:var(--gold-soft);
+  border:1px solid rgba(212,175,55,.6);
+}
+
+
+
+
+@keyframes spin{
+  to{ transform:translate(-50%,-50%) rotate(360deg); }
+}
+
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+  <button class="top-btn settings-btn" onclick="goToSettings()">Settings</button>
+<button class="top-btn fullscreen-btn" onclick="toggleFullscreen()">⛶</button>
+
+<button class="top-btn" onclick="logout()">Logout</button>
+
+<div class="header">
+  <img src="img/restimg.jpg" class="logo">
+  <h1>SLAW Restaurant</h1>
+  <div class="rating">⭐ 4.3 (1K+ Reviews) • Premium Burger Brand</div>
+</div>
+
+<div class="stats">
+  <div class="stat-card">
+    <span>Today's Sales</span>
+    <h2 id="todaySales">AED 0</h2>
+  </div>
+  <div class="stat-card">
+    <span>Today's Orders</span>
+    <h2 id="todayOrders">0</h2>
+  </div>
+  <div class="stat-card">
+    <span>Total Menu</span>
+    <h2 id="totalMenu">0</h2>
+  </div>
+  <div class="stat-card">
+    <span>Pending Orders</span>
+    <h2 id="pendingOrder">0</h2>
+  </div>
+</div>
+
+<div class="progress">
+  <div id="dbProgressLabel" class="progress-label">Database usage</div>
+  <div class="progress-bar">
+    <div id="dbProgress" class="progress-fill"></div>
+  </div>
+</div>
+
+<div class="actions">
+
+  <a href="tel:+97143315336" class="action-btn">📞 Call</a>
+
+  <a href="https://www.google.com/maps/search/?api=1&query=SLAW+Jumeirah+Dubai" target="_blank" class="action-btn">📍 Location</a>
+
+  <a href="https://slawdubai.netlify.app/" target="_blank" class="action-btn">🌐 Website</a>
+
+  <a href="https://www.talabat.com/uae/slaw" target="_blank" class="action-btn">🍔 Orders</a>
+
+</div>
+
+
+<div class="details">
+  Dubai • Multiple Branches • Dine-In • Delivery
+</div>
+
+<div class="grid">
+  <button class="grid-btn" onclick="goToNewOrders()">New Orders</button>
+  <button class="grid-btn" onclick="goToMenu()">Menu</button>
+  <button class="grid-btn" onclick="goToReports()">Reports</button>
+</div>
+
+</div>
+
+<div id="pageSpinner" class="page-spinner"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="./renders/startRenderer.js"></script>
+
+<script>
+/* ===============================
+   FULLSCREEN ICON SYNC FUNCTION
+=============================== */
+async function syncFullscreenIcon() {
+  const btn = document.querySelector(".fullscreen-btn");
+
+  if (!btn || !window.electronAPI) return;
+
+  try {
+    const isFull = await window.electronAPI.isFullscreen();
+    btn.innerText = isFull ? "🗗" : "⛶";
+  } catch (err) {
+    console.error("Fullscreen sync error:", err);
+  }
+}
+
+/* ===============================
+   FULLSCREEN TOGGLE (BUTTON)
+=============================== */
+async function toggleFullscreen() {
+  if (!window.electronAPI) return;
+
+  try {
+    await window.electronAPI.toggleFullscreen();
+    // toggle ke baad hamesha real state sync
+    syncFullscreenIcon();
+  } catch (err) {
+    console.error("Toggle fullscreen error:", err);
+  }
+}
+
+/* ===============================
+   PAGE LOAD → ICON SYNC
+=============================== */
+document.addEventListener("DOMContentLoaded", () => {
+  syncFullscreenIcon();
+});
+</script>
+
+
+
+
+</body>
+</html>
